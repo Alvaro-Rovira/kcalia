@@ -57,7 +57,9 @@ de una tabla oficial** (CIQUAL 2025 + USDA), no de la IA. Además:
 - **No leas ni imprimas valores de `/opt/kcalia/.env`.** Para saber si una variable tiene valor:
   `grep -qE '^VAR=.+' .env`. Para cambiar valores que no son secretos: `sed -i`, sin mostrar el fichero.
 - **VPS compartida:** en `root@161.97.67.178` hay **otros proyectos en sus propios Docker** (`mosca`, `panel-*`
-  con Grafana, Prometheus y Uptime Kuma, `horario-*`, `intradia`, `pokerlog`, `studyflow-*` y `nixai`). **No se
+  con Grafana, Prometheus y Uptime Kuma, `horario-*`, `intradia`, `pokerlog`, `studyflow-*`, `entrenia-app`,
+  `control-gastos-app-1`, `calendario-adviento`, `lua-app`, `attack-shark-web` y `vitrina-*`; inventario del
+  2026-12-05). NixAI se retiró el 2026-10-04 y Agendalix nunca ha estado en esta VPS. **No se
   paran, reinician ni configuran.** Caddy
   está en el host (`/etc/caddy/Caddyfile`); Kcalia solo toca su bloque `# BEGIN/END kcalia` con
   `deploy/caddy-site.sh`, que valida, hace copia y recarga en caliente.
@@ -222,6 +224,10 @@ ssh root@161.97.67.178 'cd /opt/kcalia && docker compose run --rm --no-deps -T -
     estadísticas, el peso y la exportación;
   - certifi, vite y source-map-js actualizados por vulnerabilidades conocidas;
   - `set-ai-key.sh` ya no deja una copia de `.env` en `/tmp` si falla.
+
+- **2026-12-05 (sin cambios en la app):** corregida la lista de proyectos de la VPS en la sección 3 (NixAI ya no
+  está; Agendalix nunca estuvo). En la VPS se borró `/root/kcalia-env-antes-haiku.bak`, una copia antigua del `.env`
+  de antes de pasar a Haiku, y se limpió la caché de build de Docker de más de 24 h, que es común a todos los proyectos.
 
 Más detalle: `git log` y los documentos de `docs/` (decisiones, progreso de cada etapa y diseños en
 `docs/superpowers/`).
