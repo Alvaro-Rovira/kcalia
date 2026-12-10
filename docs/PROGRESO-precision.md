@@ -11,7 +11,7 @@ Si la sesión se para (límite del plan de Claude), retomar por la primera tarea
 - [x] Task 6: entrenos con kcal netas
 - [x] Task 7: gasto real
 - [x] Task 8: interfaz (revisada en el navegador, móvil, claro y oscuro)
-- [x] Task 9: banco, documentación y despliegue (09ee50e en producción el 2026-10-14; migración v4 aplicada sin pérdida de datos)
+- [x] Task 9: banco, documentación y despliegue (9ed8178 en producción el 2026-10-14; migración v4 aplicada sin pérdida de datos)
 
 Ficheros de trabajo fuera del repo (se pueden volver a descargar): Excel de CIQUAL 2025 en
 `https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202025_FR_2025_11_03.xlsx`.
@@ -23,7 +23,7 @@ pesa). Usar la skill claude-api para datos de Haiku 5.5; medir con `bench.py` si
 ## Estado al parar (2026-10-14, uso del plan al 78 %)
 
 Rama `precision-kcal`, todo con commit (último: interfaz). Pruebas en verde: pytest 636, vitest 198, e2e 27.
-Producción sigue con el código anterior (a9b0511); no se ha desplegado nada.
+Producción sigue con el código anterior (30f827d); no se ha desplegado nada.
 
 Medición «antes» (código desplegado, `--raw`, 40 comidas, clave real; salida completa en la VPS en
 `/root/kcalia-bench-antes.txt`): error medio de kcal 15,8 % frente a la tabla oficial, 21/30 dentro de ±12 %,

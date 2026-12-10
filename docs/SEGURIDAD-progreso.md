@@ -9,7 +9,7 @@ Encargo: reforzar la seguridad de Kcalia («prácticamente injaqueable»). El us
 - [x] 2. Dependencias (pip-audit, npm audit) y análisis estático (bandit).
 - [x] 3. Contenedores y Caddy: usuario no root, capacidades, cabeceras (CSP, HSTS, etc.), TLS.
 - [x] 4. Pruebas no destructivas contra producción desde fuera.
-- [x] 5. Arreglos con TDD, despliegue, `SECURITY.md` y sección en el README. Desplegado el 2026-10-15 (5966c8f y
+- [x] 5. Arreglos con TDD, despliegue, `SECURITY.md` y sección en el README. Desplegado el 2026-10-15 (d826ddc y
       siguientes); comprobado en producción: sin `Server` ni `Via`, cabeceras nuevas, 413 en Caddy (20 MB) y en la
       app (JSON de 2 MB), resto de contenedores intactos.
 

@@ -1,6 +1,6 @@
 # Resumen final · mejoras-v2
 
-Trabajo autónomo del 6 de octubre de 2026 sobre la rama `mejoras-v2` (23 commits desde `6b1b693`). Diseño en
+Trabajo autónomo del 6 de octubre de 2026 sobre la rama `mejoras-v2` (23 commits desde `e3359f1`). Diseño en
 `docs/superpowers/specs/2026-10-06-mejoras-v2-design.md`, decisiones razonadas en `docs/DECISIONES.md` (25) y
 avance tarea a tarea en `docs/PROGRESO.md`.
 
@@ -58,25 +58,25 @@ En `https://kcalia.roviradev.duckdns.org`, solo los contenedores de Kcalia en `/
 
 | Paso | Resultado |
 |---|---|
-| Estado previo | commit `6b1b693`, `kcalia-app` y `kcalia-stt` sanos; clave de IA presente (no se ha mostrado) |
-| Copia previa | `/opt/kcalia-predeploy/kcalia-20261006-190016-6b1b693.db` (copia consistente, integridad `ok`); imágenes anteriores guardadas como `kcalia-app:pre-6b1b693` y `kcalia-stt:pre-6b1b693` |
+| Estado previo | commit `e3359f1`, `kcalia-app` y `kcalia-stt` sanos; clave de IA presente (no se ha mostrado) |
+| Copia previa | `/opt/kcalia-predeploy/kcalia-20261006-190016-e3359f1.db` (copia consistente, integridad `ok`); imágenes anteriores guardadas como `kcalia-app:pre-e3359f1` y `kcalia-stt:pre-e3359f1` |
 | Ensayo | la migración se ejecutó antes con la imagen nueva sobre una copia de esa base, sin red: mismos datos, cuenta administradora |
-| Despliegue | commit `809247b`; 20 variables nuevas añadidas a `.env` con su valor por defecto (solo se mostraron los nombres); claves VAPID generadas en el contenedor sin mostrarse; Caddy sin cambios |
+| Despliegue | commit `f88f025`; 20 variables nuevas añadidas a `.env` con su valor por defecto (solo se mostraron los nombres); claves VAPID generadas en el contenedor sin mostrarse; Caddy sin cambios |
 | Migración | 1, 2 y 3 aplicadas sin errores, con su copia `premigracion-kcalia-v0-20261006-190512.db.gz` |
 | Datos | iguales que antes: 1 cuenta (aprobada y administradora), 3 comidas, 2 productos, 1 peso; integridad `ok` |
 | Acceso | 14 comprobaciones con la imagen desplegada sobre una base temporal (pendiente sin acceso, aprobar, `/admin` solo para el administrador, aislamiento entre cuentas, suspender, push configurado) y comprobaciones públicas en producción (todas las rutas de datos dan 401 sin sesión, origen ajeno 403, cabeceras de seguridad, atajos del manifiesto) |
 | Resto del servidor | los otros 10 contenedores, intactos (sin reinicios desde el 22-23 de septiembre); Caddy activo y sin copias nuevas del `Caddyfile` |
-| CI de GitHub | en verde para `809247b` |
+| CI de GitHub | en verde para `f88f025` |
 
 No he creado cuentas en producción ni he entrado con la tuya: el flujo con sesión se ha probado con la imagen
 desplegada sobre una base temporal y vacía.
 
 **Volver atrás** (no ha hecho falta), dentro de `/opt/kcalia`: parar la app, restaurar la copia previa en el volumen
-y arrancar las imágenes `pre-6b1b693` con `git checkout 6b1b693`. Cuando estés contento con la versión nueva, esas
+y arrancar las imágenes `pre-e3359f1` con `git checkout e3359f1`. Cuando estés contento con la versión nueva, esas
 imágenes se pueden borrar para liberar unos 2 GB:
 
 ```bash
-ssh root@161.97.67.178 'docker image rm kcalia-app:pre-6b1b693 kcalia-stt:pre-6b1b693'
+ssh root@161.97.67.178 'docker image rm kcalia-app:pre-e3359f1 kcalia-stt:pre-e3359f1'
 ```
 
 ## Lo que no he podido verificar yo

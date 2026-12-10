@@ -3,7 +3,7 @@
 Memoria del trabajo autónomo. Si la sesión se reinicia: leer este fichero, `docs/DECISIONES.md` y `git log`, y
 seguir por la primera tarea sin marcar. Diseño en `docs/superpowers/specs/2026-10-06-mejoras-v2-design.md`.
 
-Estado inicial (2026-10-06, commit 6b1b693): 205 pytest, 111 Vitest, typecheck, ruff y build en verde.
+Estado inicial (2026-10-06, commit e3359f1): 205 pytest, 111 Vitest, typecheck, ruff y build en verde.
 Producción: 1 usuario, 3 comidas, 2 productos, 1 peso (solo recuentos).
 
 Orden: la infraestructura y el multiusuario (5.4, 5.5) van primero; ver DECISIONES.
@@ -68,5 +68,5 @@ Tras la fase 5: 431 pytest, 182 Vitest, 25 e2e en verde.
 - Batería: `cd backend && uv run ruff check app tests && uv run pytest -q`; `cd frontend && npx tsc -b --noEmit && npm test
   && npm run build`; e2e: `uv run --project backend --group e2e pytest e2e -q` (19 en verde tras la fase 3).
 - ruff limpio también en `scripts/` (y en CI).
-- Todo hecho y desplegado el 2026-10-06 (`809247b`). Ver `docs/RESUMEN-FINAL.md`.
+- Todo hecho y desplegado el 2026-10-06 (`f88f025`). Ver `docs/RESUMEN-FINAL.md`.
 
